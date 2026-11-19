@@ -109,6 +109,17 @@ const TESTS = [
   // combinations, which is why they are instrumented.
   plannedDays: 28,
 },
+{
+  key: "lander_thinning_1119",
+  name: "Thinning lander — page behaviour and orders, not split",
+  hypothesis:
+    "Not an experiment, and not read on the A/B tab: its report is the Landing pages tab, built from LpEvent. This row exists for one reason, which is that the order sync only attributes orders to declared, started rows, and the lander's orders are how its behaviour is tied to money. assets/lp-track.js stamps ab_lander_thinning_1119=a and _ab_vid on the cart when the page is viewed, the sync records any order carrying it, and the dashboard joins that order back to what the same visitor did on the page. Traffic is Meta, from four ad sets launched 2026-11-19 at $200/day each, told apart by utm_content: thinning-not-shedding, growing-back-finer, hormone-always-had, lab-tested. Read the section reach and the per-ad table first: at launch volume the order rate will be too thin to separate the ads, but whether readers reach the offer, and which ad sends the ones who do, is readable within days. A shopper who reads the lander and then lands on a Black Friday model page carries both cart attributes, so her order counts in both reports. Correct for two separate measurements; wrong if they are ever summed.",
+  primaryMetric: "purchase",
+  // No stopping rule in the experimental sense: nothing is being decided
+  // between arms. 28 days matches the other standalone surfaces so the
+  // windows line up if they are ever compared.
+  plannedDays: 28,
+},
 ];
 
 const db = new PrismaClient();

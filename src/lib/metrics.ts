@@ -4,6 +4,7 @@
 
 import { db } from "@/lib/db";
 import { allowedOrigins, BUCKETS, FUNNEL_EVENTS, TEST_ARMS, type Bucket } from "@/lib/ab";
+import { LANDER_KEYS } from "@/lib/landers";
 import { compareProportions, requiredSamplePerArm, type Comparison } from "@/lib/stats";
 
 export type MetricKey = "add_to_cart" | "initiate_checkout" | "purchase";
@@ -361,7 +362,11 @@ export async function listTests() {
      nobody was randomised between. The Black Friday models have their own
      tab, and showing them here as well put them in the row of test keys as a
      fourth experiment, which is precisely what they are not. */
-  const multiArm = Object.keys(TEST_ARMS);
+  /* The landers in src/lib/landers.ts are left out on the same grounds. Each
+     has an AbTest row only so the order sync attributes its orders through the
+     ab_<key> cart attribute; it has no arms and no exposures here, and its
+     report is the Landing pages tab. */
+  const multiArm = [...Object.keys(TEST_ARMS), ...LANDER_KEYS];
   const tests = await db.abTest.findMany({
     // nulls last is load-bearing, not tidiness. The dashboard opens on
     // tests[0], and Postgres sorts NULLs first on DESC — so a test that was

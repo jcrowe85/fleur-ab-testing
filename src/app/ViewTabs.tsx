@@ -9,13 +9,17 @@
  * is no winner to call. Putting the models in among the test keys made the
  * tab for them read as a fourth experiment, which is the one thing it is not.
  *
- * So: two views, named for what they answer, and the test keys stay where
+ * The third view is neither: it is one page at a time, and what readers do on
+ * it — how far they get, where they stop, what they click and what they ask.
+ *
+ * So: separate views, named for what they answer, and the test keys stay where
  * they are as a second row under whichever view owns them.
  */
 
 const TABS = [
   { id: "tests", href: "/", label: "A/B tests", sub: "randomised, one page" },
   { id: "models", href: "/versions", label: "Black Friday models", sub: "three pages, aimed traffic" },
+  { id: "landers", href: "/landers", label: "Landing pages", sub: "what readers do on the page" },
 ] as const;
 
 export type ViewId = (typeof TABS)[number]["id"];

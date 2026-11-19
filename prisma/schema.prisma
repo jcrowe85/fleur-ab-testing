@@ -249,3 +249,51 @@ model AbInteraction {
   @@index([event, step])
   @@index([createdAt])
 }
+
+/// Everything a reader does on a landing page, one row per thing.
+///
+/// Separate from AbInteraction on purpose. That table is keyed on a test and a
+/// bucket and is written one beacon at a time; this one is keyed on a page,
+/// arrives in batches of up to 60, and runs to dozens of rows per visit —
+/// sections entered, time in each, clicks, FAQ opens, video, exit. Putting it
+/// in AbInteraction would mean inventing a bucket for a page nobody was
+/// randomised onto, and the window.__ab object that table's sender needs is
+/// owned by the Black Friday models on the live theme.
+///
+/// `src` and `device` are copied onto every row from the page view rather than
+/// joined back to it. Every report on the dashboard is split by ad, and
+/// a join per query to recover something known at write time buys nothing.
+model LpEvent {
+  id         BigInt   @id @default(autoincrement())
+  /// The lander's key, e.g. "lander_thinning_1119". Validated against
+  /// LANDERS in src/lib/landers.ts — that list is the contract.
+  page       String
+  visitorId  String
+  /// One browser tab's visit, ending after 30 minutes idle.
+  sessionId  String
+  /// One load of one URL. Per-page-view facts (how far, how long) group on this.
+  pageviewId String
+  /// The allowlist in src/app/api/lp/collect is the authoritative list.
+  event      String
+  /// The rc-* section the event happened in, by its template key (hero, offer…).
+  section    String?
+  /// What was acted on: the CTA id, the FAQ question, the button's label.
+  target     String?
+  /// A number whose meaning depends on the event: ms in a section, scroll %,
+  /// engaged ms at exit, the FAQ's position.
+  value      Int?
+  /// ms since the page view started, so "time to first click" is answerable.
+  at         Int?
+  /// utm_content, else utm_campaign, else the referrer's host, else "direct".
+  src        String?
+  /// "mobile" | "tablet" | "desktop"
+  device     String?
+  path       String?
+  detail     Json?
+  createdAt  DateTime @default(now())
+
+  @@index([page, createdAt])
+  @@index([page, event, createdAt])
+  @@index([visitorId])
+  @@index([pageviewId])
+}

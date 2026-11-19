@@ -13,6 +13,10 @@ export function proxy(req: NextRequest) {
   // looking healthy.
   if (pathname.startsWith("/api/ab/")) return NextResponse.next();
 
+  // The landing-page tracker posts here for the same reason and on the same
+  // terms: public, origin-checked inside the route, beacon-delivered.
+  if (pathname.startsWith("/api/lp/")) return NextResponse.next();
+
   // The quiz unlock is public for the same reason: the storefront reads it on
   // every PDP render and writes it when a shopper finishes the quiz, with no
   // session to present. It guards itself with the same origin allowlist, and
