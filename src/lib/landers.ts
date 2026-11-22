@@ -53,6 +53,7 @@ export const LANDERS: Lander[] = [
       { key: "drawer", label: "Why biotin, oils failed", headline: "Why Biotin, Shampoos and Oils Didn't Work" },
       { key: "choice", label: "Peptides + product", headline: "So What Does Reach the Follicle?" },
       { key: "ugc", label: "Creator videos", headline: "Why Women Are Switching to Peptides" },
+      { key: "chart", label: "Results chart (line)", headline: "What 12 Weeks on Fleur Looks Like" },
       { key: "offer", label: "Offer", headline: "29% Off + 6 Free Gifts", offer: true },
       { key: "compare", label: "Comparison table", headline: "How Fleur Compares" },
       { key: "buy", label: "Buy box", headline: "Peptide Hair + Scalp Serum", offer: true },
