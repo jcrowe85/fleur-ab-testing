@@ -58,6 +58,7 @@ export const LANDERS: Lander[] = [
       { key: "buy", label: "Buy box", headline: "Peptide Hair + Scalp Serum", offer: true },
       { key: "expect", label: "Timeline + short FAQ", headline: "What Happens After You Start Fleur" },
       { key: "lab", label: "Lab results", headline: "Every Peptide, Tested Before It Goes In" },
+      { key: "proof", label: "Results chart (dots)", headline: "9 in 10 Reported Stronger, Thicker Hair" },
       { key: "results", label: "Before & afters", headline: "See how women are getting fuller-looking hair" },
       { key: "diff", label: "Fleur difference", headline: "The Fleur Difference" },
       { key: "kit", label: "Free gifts", headline: "Your first 6 months include" },
