@@ -51,7 +51,7 @@ export const LANDERS: Lander[] = [
       { key: "chain", label: "DHT mechanism", headline: "That Hormone Is DHT. Here's What It Does at the Root." },
       { key: "fixes", label: "Why not HRT / blockers", headline: "So Why Not Just Raise Estrogen, or Block DHT?" },
       { key: "drawer", label: "Why biotin, oils failed", headline: "Why Biotin, Shampoos and Oils Didn't Work" },
-      { key: "how", label: "How peptides work", headline: "DHT Doesn't Thin Hair on Its Own. It Flips a Switch in the Follicle." },
+      { key: "how", label: "How peptides work", headline: "Peptides. They Work on the Switch DHT Flips Inside the Follicle." },
       { key: "choice", label: "Peptides + product", headline: "So How Do You Get Peptides to the Follicle?" },
       { key: "ugc", label: "Creator videos", headline: "Why Women Are Switching to Peptides" },
       { key: "chart", label: "Results chart (line)", headline: "What 12 Weeks on Fleur Looks Like" },
