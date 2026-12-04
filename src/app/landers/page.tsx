@@ -150,8 +150,7 @@ function Funnel({ r }: { r: LanderReport }) {
     { label: "Visitors", v: t.visitors, note: "saw the lander" },
     { label: "Reached an offer", v: t.reachedOffer, note: "offer or buy box on screen" },
     { label: "Clicked a CTA", v: t.cta, note: "any buy link or button" },
-    { label: "Next page", v: t.nextPage, note: "loaded the PDP or another page" },
-    { label: "Added to cart", v: t.atc, note: "anywhere on the site" },
+    { label: "Added to cart", v: t.atc, note: "on the lander or anywhere after it" },
     { label: "Checkout", v: t.checkout, note: "left for Shopify checkout" },
     { label: "Orders", v: t.orders, note: "from Shopify, via cart attribute" },
   ];
@@ -177,7 +176,7 @@ function Funnel({ r }: { r: LanderReport }) {
                   <div>{s.label}</div>
                   <div className="text-[11px] opacity-50">{s.note}</div>
                 </td>
-                <Bar value={s.v} max={max} display={num(s.v)} tint={i >= 4 ? FILL_WARM : FILL} />
+                <Bar value={s.v} max={max} display={num(s.v)} tint={i >= 3 ? FILL_WARM : FILL} />
                 <td className="py-2 px-3 text-right tabular-nums text-xs opacity-70">
                   {i === 0 ? "—" : pct(rate(s.v, t.visitors))}
                 </td>
@@ -193,6 +192,12 @@ function Funnel({ r }: { r: LanderReport }) {
           })}
         </tbody>
       </table>
+      {/* Not a step: since 2026-12-04 the lander's buy buttons add to the cart in
+          place, so a buyer need never load another page. Kept as a side count. */}
+      <p className="mt-2 text-[11px] opacity-50">
+        {num(t.nextPage)} went on to another page on the site (the PDP or elsewhere). Not a funnel
+        step: the buy buttons add to the cart on the lander itself.
+      </p>
       {t.ordersUnmatched > 0 ? (
         <p className="mt-2 text-[11px] opacity-50">
           {num(t.ordersUnmatched)} of the orders carry the lander&apos;s cart attribute but no visitor
@@ -618,7 +623,7 @@ export default async function LandersPage({
 
       <section className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
-          <H2 sub="Per visitor. Add to cart and checkout happen on the PDP; the tracker follows a lander visitor there for 7 days.">
+          <H2 sub="Per visitor. The buy buttons add to the cart on the lander; the tracker also follows a visitor around the site for 7 days.">
             Funnel
           </H2>
           <Funnel r={r} />
